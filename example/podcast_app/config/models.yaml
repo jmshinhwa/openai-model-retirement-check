@@ -1,0 +1,7 @@
+chat:
+  primary: gpt-4.1
+  fallback: gpt-4.1-mini
+  experimental: gpt-5.2
+fine_tuned:
+  show_notes: ft:gpt-4o-mini-2024-07-18:acme::9xYz1234
+embeddings: text-embedding-3-small

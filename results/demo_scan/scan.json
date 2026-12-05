@@ -1,0 +1,192 @@
+{
+ "today": "2026-12-05",
+ "table": "https://developers.openai.com/api/docs/deprecations.md (read 2026-12-05; use --live for today's copy)",
+ "fail_within_days": 90,
+ "strict": false,
+ "hits": [
+  {
+   "file": ".env.example",
+   "line": 2,
+   "col": 14,
+   "id": "gpt-4o",
+   "alias_of": "gpt-4o-2024-08-06",
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "config",
+   "text": "OPENAI_MODEL=gpt-4o"
+  },
+  {
+   "file": ".env.example",
+   "line": 3,
+   "col": 18,
+   "id": "tts-1",
+   "alias_of": null,
+   "shutdown": "2027-01-06",
+   "days_left": 32,
+   "replacement": "gpt-realtime-2.1-mini",
+   "family": "speech",
+   "where": "config",
+   "text": "OPENAI_TTS_MODEL=tts-1"
+  },
+  {
+   "file": "README.md",
+   "line": 2,
+   "col": 45,
+   "id": "gpt-4o",
+   "alias_of": "gpt-4o-2024-08-06",
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "docs",
+   "text": "Transcribes episodes, writes a summary with gpt-4o and reads it aloud."
+  },
+  {
+   "file": "app/summarize.py",
+   "line": 5,
+   "col": 13,
+   "id": "gpt-4-turbo",
+   "alias_of": null,
+   "shutdown": "2026-10-23",
+   "days_left": -43,
+   "replacement": "gpt-5.6-sol",
+   "family": "text",
+   "where": "comment",
+   "text": "# moved off gpt-4-turbo in 2025"
+  },
+  {
+   "file": "app/summarize.py",
+   "line": 6,
+   "col": 36,
+   "id": "gpt-4o-mini",
+   "alias_of": "gpt-4o-mini-2024-07-18",
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "code",
+   "text": "MODEL = os.getenv(\"OPENAI_MODEL\", \"gpt-4o-mini\")"
+  },
+  {
+   "file": "app/tts.py",
+   "line": 4,
+   "col": 16,
+   "id": "tts-1-hd",
+   "alias_of": null,
+   "shutdown": "2027-01-06",
+   "days_left": 32,
+   "replacement": "gpt-realtime-2.1-mini",
+   "family": "speech",
+   "where": "code",
+   "text": "VOICE_MODEL = \"tts-1-hd\""
+  },
+  {
+   "file": "config/models.yaml",
+   "line": 2,
+   "col": 12,
+   "id": "gpt-4.1",
+   "alias_of": "gpt-4.1-2025-04-14",
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "config",
+   "text": "primary: gpt-4.1"
+  },
+  {
+   "file": "config/models.yaml",
+   "line": 3,
+   "col": 13,
+   "id": "gpt-4.1-mini",
+   "alias_of": "gpt-4.1-mini-2025-04-14",
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "config",
+   "text": "fallback: gpt-4.1-mini"
+  },
+  {
+   "file": "config/models.yaml",
+   "line": 6,
+   "col": 18,
+   "id": "gpt-4o-mini-2024-07-18",
+   "alias_of": null,
+   "shutdown": "2027-01-14",
+   "days_left": 40,
+   "replacement": "gpt-6-luna",
+   "family": "text",
+   "where": "config",
+   "text": "show_notes: ft:gpt-4o-mini-2024-07-18:acme::9xYz1234"
+  },
+  {
+   "file": "extension/background.js",
+   "line": 6,
+   "col": 36,
+   "id": "tts-1",
+   "alias_of": null,
+   "shutdown": "2027-01-06",
+   "days_left": 32,
+   "replacement": "gpt-realtime-2.1-mini",
+   "family": "speech",
+   "where": "code",
+   "text": "body: JSON.stringify({ model: \"tts-1\", voice: \"nova\", input: text, response_format: \"mp3\" }),"
+  },
+  {
+   "file": "web/transcribe.ts",
+   "line": 7,
+   "col": 64,
+   "id": "whisper-1",
+   "alias_of": null,
+   "shutdown": "2027-02-26",
+   "days_left": 83,
+   "replacement": "gpt-live-transcribe or gpt-transcribe",
+   "family": "transcription",
+   "where": "code",
+   "text": "const r = await openai.audio.transcriptions.create({ model: \"whisper-1\", file: fs.createReadStream(file) });"
+  },
+  {
+   "file": "web/transcribe.ts",
+   "line": 13,
+   "col": 48,
+   "id": "/v1/audio/translations",
+   "alias_of": null,
+   "shutdown": "2027-02-26",
+   "days_left": 83,
+   "replacement": "/v1/realtime/translations",
+   "family": "endpoint",
+   "where": "code",
+   "text": "const r = await fetch(\"https://api.openai.com/v1/audio/translations\", { method: \"POST\", body: form(file) });"
+  }
+ ],
+ "call_sites": [
+  {
+   "file": "app/tts.py",
+   "line": 9,
+   "family": "speech",
+   "text": "with client.audio.speech.with_streaming_response.create(model=VOICE_MODEL, voice=\"alloy\", input=text) as r:"
+  },
+  {
+   "file": "extension/background.js",
+   "line": 3,
+   "family": "speech",
+   "text": "const res = await fetch(\"https://api.openai.com/v1/audio/speech\", {"
+  },
+  {
+   "file": "web/transcribe.ts",
+   "line": 7,
+   "family": "transcription",
+   "text": "const r = await openai.audio.transcriptions.create({ model: \"whisper-1\", file: fs.createReadStream(file) });"
+  }
+ ],
+ "files": 7,
+ "failing": 10,
+ "families": {
+  "speech": "Speech (text-to-speech). The listed replacement, gpt-realtime-2.1-mini, does not support /v1/audio/speech; it runs on /v1/realtime over WebRTC, WebSocket or SIP (its model page). A call that posts text and gets one audio file back becomes a session: open a connection, send the text, receive the audio as it streams, close. If you stored or served the returned file (MP3, caching, a CDN), you now build that file yourself. Plan it as a rewrite of each speech call site, not an id swap.",
+  "transcription": "Transcription. gpt-transcribe still accepts /v1/audio/transcriptions (its model page), so a file upload usually needs only the model id changed; check every response_format and option you pass against that page. gpt-live-transcribe is for live audio and runs only on /v1/realtime/transcription_sessions.",
+  "text": "Text and chat. The model id changes on the same endpoint. gpt-6-luna supports /v1/chat/completions and /v1/responses (its model page); it is a reasoning model (reasoning.effort defaults to medium) and in Chat Completions function calling works only with reasoning_effort set to none. Run your own representative requests against old and new and compare output, latency and cost before you switch production traffic. For other replacements, read that model's page first.",
+  "endpoint": "Endpoint. /v1/audio/translations shuts down; the listed replacement /v1/realtime/translations is a streaming session, not a file upload with one answer. Other /v1 paths listed here are already shut down."
+ }
+}

@@ -1,0 +1,14 @@
+# .github/workflows/openai-retirement.yml in YOUR repo
+name: openai-retirement
+on:
+  pull_request:
+  schedule:
+    - cron: "0 7 * * 1"   # every Monday: dates get added to OpenAI's page over time
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jmshinhwa/openai-model-retirement-check@v1
+        with:
+          fail-within: "45"

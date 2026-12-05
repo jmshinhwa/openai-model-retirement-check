@@ -1,0 +1,27 @@
+name: OpenAI model retirement check
+description: Fails the build when the code pins an OpenAI model id or endpoint that shuts down within N days.
+branding:
+  icon: clock
+  color: orange
+inputs:
+  path:
+    description: Folder to scan
+    default: "."
+  fail-within:
+    description: Fail when a model in code or config shuts down within this many days (already shut down always fails)
+    default: "90"
+  live:
+    description: Read today's deprecations page (falls back to the built-in table with a warning if it does not answer)
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_WITHIN: ${{ inputs.fail-within }}
+        LIVE: ${{ inputs.live }}
+      run: |
+        args=("$SCAN_PATH" --fail-within "$FAIL_WITHIN" --out oai-retirement-report)
+        [ "$LIVE" = "true" ] && args+=(--live)
+        python3 "$GITHUB_ACTION_PATH/oai_retire_check.py" "${args[@]}"

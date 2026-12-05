@@ -1,0 +1,13 @@
+ok   none (control: must pass)                          green
+ok   drop the tts-1-hd row from the built-in table      red: failures=2, errors=1
+ok   forget the gpt-4o alias                            red: failures=3, errors=1
+ok   short ids match as plain words                     red: failures=1
+ok   comment lines count as code                        red: failures=1
+ok   match inside longer tokens                         red: failures=1
+ok   keep the latest date when an id is listed twice    red: failures=1
+ok   tts ids lose the speech family                     red: failures=2
+ok   fail window off by one                             red: failures=1
+ok   scan node_modules by default                       red: failures=1
+ok   trailing dot kept on ids                           red: failures=1
+ok   endpoints not matched                              red: failures=1
+12 of 12 behaved as expected
