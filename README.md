@@ -122,3 +122,7 @@ Not affiliated with OpenAI. Dates and replacements are OpenAI's; the notes on wh
 ## License
 
 MIT
+
+## Other dates that break things
+
+Free checkers that run in your browser, on [jmshinhwa.org](https://jmshinhwa.org/): [ZeroSSL limits free ACME certificates in early 2027](https://jmshinhwa.org/tools/zerossl-acme-migration-calculator/) · [Pipedream workflows can be downloaded until April 30, 2027](https://jmshinhwa.org/tools/pipedream-alternative-migration-checker/) · [Zapier counts MCP calls as tasks from January 5, 2027](https://jmshinhwa.org/tools/zapier-mcp-cost-calculator/)
